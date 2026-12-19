@@ -1,0 +1,148 @@
+## ----include = FALSE----------------------------------------------------------
+knitr::opts_chunk$set(collapse = TRUE,
+                      comment = "#>"
+)
+
+## ----setup--------------------------------------------------------------------
+library(UniversalShrink)
+library(ggplot2)
+library(dplyr)
+library(stringr)
+
+## -----------------------------------------------------------------------------
+set.seed(1)
+
+n = 50
+p = 2 * n
+mu = rep(0, p)
+
+# Generate Sigma
+X0 <- MASS::mvrnorm(n = n, mu = mu, Sigma = diag(p))
+H <- eigen(t(X0) %*% X0)$vectors
+Sigma = H %*% diag(seq(1, 0.02, length.out = p)) %*% t(H)
+
+# Generate example dataset
+X <- MASS::mvrnorm(n = n, mu = mu, Sigma=Sigma)
+
+ones = rep(1, length = p)
+V_GMV = 1 / ( t(ones) %*% solve(Sigma) %*% ones)
+
+
+LossFunction_GMV <- function(weights){
+  if (inherits(weights, "PortfolioWeights")){
+    weights = as.numeric(weights)
+  }
+  
+  outOfSampleVariance = t(weights) %*% Sigma %*% weights
+  
+  Loss_GMV = (outOfSampleVariance - V_GMV) / V_GMV
+  
+  return (Loss_GMV)
+}
+
+OutOfSampleVariance <- function(weights){
+  if (inherits(weights, "PortfolioWeights")){
+    weights = as.numeric(weights)
+  }
+  
+  outOfSampleVariance = t(weights) %*% Sigma %*% weights
+  
+  return (outOfSampleVariance)
+}
+
+## -----------------------------------------------------------------------------
+list_GMV = list(
+  GMV_MP_shrinkage = GMV_Moore_Penrose_shrinkage(X, centeredCov = TRUE),
+  
+  GMV_MP = GMV_Moore_Penrose(X, centeredCov = TRUE),
+  
+  GMV_plugin_MP_shrinked_toIP = GMV_PlugIn(
+    Moore_Penrose_shrinkage(X, centeredCov = TRUE)),
+  
+  GMV_plugin_ridge_shrinkage_shrinked_toIP = GMV_PlugIn(
+    ridge_shrinkage(X, centeredCov = TRUE)),
+  
+  GMV_plugin_optimal_ridge_shrinkage = GMV_PlugIn(
+    ridge_shrinkage_Wang(X)),
+  
+  GMV_plugin_inv_cov_quadratic_inverse_shrinkage = GMV_PlugIn(
+    solve(cov_quadratic_inverse_shrinkage(X, centeredCov = TRUE))),
+  
+  GMV_plugin_higher_order_shrinkage_2 = GMV_PlugIn(
+    ridge_higher_order_shrinkage(X, m = 2, centeredCov = TRUE))
+  
+  # TODO: add other forms of shrinkage
+  # FIXME: see why below does not work
+  # ,
+  
+  # GMV_plugin_higher_order_shrinkage_3 = GMV_PlugIn(
+  #   ridge_higher_order_shrinkage_optimal(X, m = 3, centeredCov = TRUE)),
+  
+  # GMV_plugin_higher_order_shrinkage_4 = GMV_PlugIn(
+  #   ridge_higher_order_shrinkage_optimal(X, m = 4, centeredCov = TRUE))
+  # ,
+  
+  # GMV_plugin_higher_order_shrinkage_5 = GMV_PlugIn(
+  #   ridge_higher_order_shrinkage_optimal(X, m = 5, centeredCov = TRUE)),
+  
+  # GMV_plugin_higher_order_shrinkage_6 = GMV_PlugIn(
+  #   ridge_higher_order_shrinkage_optimal(X, m = 6, centeredCov = TRUE))
+)
+
+## -----------------------------------------------------------------------------
+all_losses = sapply(X = list_GMV, FUN = LossFunction_GMV)
+print(all_losses)
+
+## -----------------------------------------------------------------------------
+df_all_losses = data.frame(
+  loss = unname(all_losses),
+  method = names(all_losses)
+)
+
+
+df_all_losses |>
+  # filter(method != "GMV_MP") |>
+  arrange(desc(loss)) |>
+  mutate(method = factor(method, levels = method)) |>
+  ggplot() +
+  geom_col(aes(x = method, y = loss)) +
+  guides(x =  guide_axis(angle = 45))
+
+## -----------------------------------------------------------------------------
+df_all_losses = data.frame(
+  loss = unname(all_losses),
+  method = names(all_losses)
+)
+
+
+df_all_losses_higher_order = df_all_losses[
+  grep("GMV_plugin_higher_order_shrinkage_", x = df_all_losses$method), ] |>
+  mutate(m = as.numeric(str_sub(method, start= -1)))
+
+
+ggplot(df_all_losses_higher_order) +
+  geom_col(aes(x = m, y = loss)) +
+  scale_y_log10()
+
+## -----------------------------------------------------------------------------
+all_OutOfSampleVariance = sapply(X = list_GMV, FUN = OutOfSampleVariance)
+
+all_OutOfSampleVariance = c(all_OutOfSampleVariance, V_GMV = V_GMV)
+
+print(all_OutOfSampleVariance)
+
+## -----------------------------------------------------------------------------
+df_all_OutOfSampleVariance = data.frame(
+  outOfSampleVariance = unname(all_OutOfSampleVariance),
+  method = names(all_OutOfSampleVariance)
+)
+
+
+df_all_OutOfSampleVariance |>
+  # filter(method != "GMV_MP") |>
+  arrange(desc(outOfSampleVariance)) |>
+  mutate(method = factor(method, levels = method)) |>
+  ggplot() +
+  geom_col(aes(x = method, y = outOfSampleVariance)) +
+  guides(x =  guide_axis(angle = 45))
+

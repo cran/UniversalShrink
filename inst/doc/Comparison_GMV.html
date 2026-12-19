@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Comparison_GMV</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Comparison_GMV</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(UniversalShrink)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;dplyr&#39;</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:stats&#39;:</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt;     filter, lag</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:base&#39;:</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co">#&gt;     intersect, setdiff, setequal, union</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="fu">library</span>(stringr)</span></code></pre></div>
+<div id="generation-of-the-data" class="section level1">
+<h1>Generation of the data</h1>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>n <span class="ot">=</span> <span class="dv">50</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>p <span class="ot">=</span> <span class="dv">2</span> <span class="sc">*</span> n</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>mu <span class="ot">=</span> <span class="fu">rep</span>(<span class="dv">0</span>, p)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co"># Generate Sigma</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>X0 <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">mvrnorm</span>(<span class="at">n =</span> n, <span class="at">mu =</span> mu, <span class="at">Sigma =</span> <span class="fu">diag</span>(p))</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>H <span class="ot">&lt;-</span> <span class="fu">eigen</span>(<span class="fu">t</span>(X0) <span class="sc">%*%</span> X0)<span class="sc">$</span>vectors</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>Sigma <span class="ot">=</span> H <span class="sc">%*%</span> <span class="fu">diag</span>(<span class="fu">seq</span>(<span class="dv">1</span>, <span class="fl">0.02</span>, <span class="at">length.out =</span> p)) <span class="sc">%*%</span> <span class="fu">t</span>(H)</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co"># Generate example dataset</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>X <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">mvrnorm</span>(<span class="at">n =</span> n, <span class="at">mu =</span> mu, <span class="at">Sigma=</span>Sigma)</span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a>ones <span class="ot">=</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="at">length =</span> p)</span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a>V_GMV <span class="ot">=</span> <span class="dv">1</span> <span class="sc">/</span> ( <span class="fu">t</span>(ones) <span class="sc">%*%</span> <span class="fu">solve</span>(Sigma) <span class="sc">%*%</span> ones)</span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a>LossFunction_GMV <span class="ot">&lt;-</span> <span class="cf">function</span>(weights){</span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">inherits</span>(weights, <span class="st">&quot;PortfolioWeights&quot;</span>)){</span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a>    weights <span class="ot">=</span> <span class="fu">as.numeric</span>(weights)</span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a>  }</span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a>  </span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a>  outOfSampleVariance <span class="ot">=</span> <span class="fu">t</span>(weights) <span class="sc">%*%</span> Sigma <span class="sc">%*%</span> weights</span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a>  </span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a>  Loss_GMV <span class="ot">=</span> (outOfSampleVariance <span class="sc">-</span> V_GMV) <span class="sc">/</span> V_GMV</span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a>  </span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a>  <span class="fu">return</span> (Loss_GMV)</span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a>}</span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a>OutOfSampleVariance <span class="ot">&lt;-</span> <span class="cf">function</span>(weights){</span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">inherits</span>(weights, <span class="st">&quot;PortfolioWeights&quot;</span>)){</span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a>    weights <span class="ot">=</span> <span class="fu">as.numeric</span>(weights)</span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a>  }</span>
+<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a>  </span>
+<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a>  outOfSampleVariance <span class="ot">=</span> <span class="fu">t</span>(weights) <span class="sc">%*%</span> Sigma <span class="sc">%*%</span> weights</span>
+<span id="cb2-37"><a href="#cb2-37" tabindex="-1"></a>  </span>
+<span id="cb2-38"><a href="#cb2-38" tabindex="-1"></a>  <span class="fu">return</span> (outOfSampleVariance)</span>
+<span id="cb2-39"><a href="#cb2-39" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="computation-of-the-estimators" class="section level1">
+<h1>Computation of the estimators</h1>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>list_GMV <span class="ot">=</span> <span class="fu">list</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="at">GMV_MP_shrinkage =</span> <span class="fu">GMV_Moore_Penrose_shrinkage</span>(X, <span class="at">centeredCov =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  </span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">GMV_MP =</span> <span class="fu">GMV_Moore_Penrose</span>(X, <span class="at">centeredCov =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  </span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="at">GMV_plugin_MP_shrinked_toIP =</span> <span class="fu">GMV_PlugIn</span>(</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>    <span class="fu">Moore_Penrose_shrinkage</span>(X, <span class="at">centeredCov =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>  </span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>  <span class="at">GMV_plugin_ridge_shrinkage_shrinked_toIP =</span> <span class="fu">GMV_PlugIn</span>(</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>    <span class="fu">ridge_shrinkage</span>(X, <span class="at">centeredCov =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  </span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>  <span class="at">GMV_plugin_optimal_ridge_shrinkage =</span> <span class="fu">GMV_PlugIn</span>(</span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>    <span class="fu">ridge_shrinkage_Wang</span>(X)),</span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>  </span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>  <span class="at">GMV_plugin_inv_cov_quadratic_inverse_shrinkage =</span> <span class="fu">GMV_PlugIn</span>(</span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>    <span class="fu">solve</span>(<span class="fu">cov_quadratic_inverse_shrinkage</span>(X, <span class="at">centeredCov =</span> <span class="cn">TRUE</span>))),</span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>  </span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>  <span class="at">GMV_plugin_higher_order_shrinkage_2 =</span> <span class="fu">GMV_PlugIn</span>(</span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>    <span class="fu">ridge_higher_order_shrinkage</span>(X, <span class="at">m =</span> <span class="dv">2</span>, <span class="at">centeredCov =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>  </span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a>  <span class="co"># </span><span class="al">TODO</span><span class="co">: add other forms of shrinkage</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a>  <span class="co"># </span><span class="al">FIXME</span><span class="co">: see why below does not work</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a>  <span class="co"># ,</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a>  </span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a>  <span class="co"># GMV_plugin_higher_order_shrinkage_3 = GMV_PlugIn(</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a>  <span class="co">#   ridge_higher_order_shrinkage_optimal(X, m = 3, centeredCov = TRUE)),</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a>  </span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a>  <span class="co"># GMV_plugin_higher_order_shrinkage_4 = GMV_PlugIn(</span></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a>  <span class="co">#   ridge_higher_order_shrinkage_optimal(X, m = 4, centeredCov = TRUE))</span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a>  <span class="co"># ,</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a>  </span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a>  <span class="co"># GMV_plugin_higher_order_shrinkage_5 = GMV_PlugIn(</span></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a>  <span class="co">#   ridge_higher_order_shrinkage_optimal(X, m = 5, centeredCov = TRUE)),</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a>  </span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a>  <span class="co"># GMV_plugin_higher_order_shrinkage_6 = GMV_PlugIn(</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a>  <span class="co">#   ridge_higher_order_shrinkage_optimal(X, m = 6, centeredCov = TRUE))</span></span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="visualization-of-the-loss" class="section level1">
+<h1>Visualization of the loss</h1>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>all_losses <span class="ot">=</span> <span class="fu">sapply</span>(<span class="at">X =</span> list_GMV, <span class="at">FUN =</span> LossFunction_GMV)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">print</span>(all_losses)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt;                               GMV_MP_shrinkage </span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;                                      0.9523590 </span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt;                                         GMV_MP </span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;                                     10.5582682 </span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;                    GMV_plugin_MP_shrinked_toIP </span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;                                      0.9558248 </span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;       GMV_plugin_ridge_shrinkage_shrinked_toIP </span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;                                      0.9112471 </span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;             GMV_plugin_optimal_ridge_shrinkage </span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;                                      0.9238672 </span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; GMV_plugin_inv_cov_quadratic_inverse_shrinkage </span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;                                      0.9365919 </span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt;            GMV_plugin_higher_order_shrinkage_2 </span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;                                      0.9616593</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>df_all_losses <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">loss =</span> <span class="fu">unname</span>(all_losses),</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">method =</span> <span class="fu">names</span>(all_losses)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>df_all_losses <span class="sc">|&gt;</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="co"># filter(method != &quot;GMV_MP&quot;) |&gt;</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(loss)) <span class="sc">|&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">method =</span> <span class="fu">factor</span>(method, <span class="at">levels =</span> method)) <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">x =</span> method, <span class="at">y =</span> loss)) <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">x =</span>  <span class="fu">guide_axis</span>(<span class="at">angle =</span> <span class="dv">45</span>))</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<div id="focusing-on-gmv_plugin_higher_order_shrinkage" class="section level2">
+<h2>Focusing on GMV_plugin_higher_order_shrinkage</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>df_all_losses <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="at">loss =</span> <span class="fu">unname</span>(all_losses),</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">method =</span> <span class="fu">names</span>(all_losses)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>df_all_losses_higher_order <span class="ot">=</span> df_all_losses[</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  <span class="fu">grep</span>(<span class="st">&quot;GMV_plugin_higher_order_shrinkage_&quot;</span>, <span class="at">x =</span> df_all_losses<span class="sc">$</span>method), ] <span class="sc">|&gt;</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">m =</span> <span class="fu">as.numeric</span>(<span class="fu">str_sub</span>(method, <span class="at">start=</span> <span class="sc">-</span><span class="dv">1</span>)))</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="fu">ggplot</span>(df_all_losses_higher_order) <span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">x =</span> m, <span class="at">y =</span> loss)) <span class="sc">+</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>()</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+</div>
+<div id="comparison-of-the-out-of-sample-variance" class="section level1">
+<h1>Comparison of the out of sample variance</h1>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>all_OutOfSampleVariance <span class="ot">=</span> <span class="fu">sapply</span>(<span class="at">X =</span> list_GMV, <span class="at">FUN =</span> OutOfSampleVariance)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>all_OutOfSampleVariance <span class="ot">=</span> <span class="fu">c</span>(all_OutOfSampleVariance, <span class="at">V_GMV =</span> V_GMV)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="fu">print</span>(all_OutOfSampleVariance)</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;                               GMV_MP_shrinkage </span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;                                    0.005194405 </span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;                                         GMV_MP </span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;                                    0.030751686 </span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;                    GMV_plugin_MP_shrinked_toIP </span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;                                    0.005203626 </span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;       GMV_plugin_ridge_shrinkage_shrinked_toIP </span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;                                    0.005085024 </span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;             GMV_plugin_optimal_ridge_shrinkage </span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt;                                    0.005118601 </span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; GMV_plugin_inv_cov_quadratic_inverse_shrinkage </span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt;                                    0.005152456 </span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt;            GMV_plugin_higher_order_shrinkage_2 </span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt;                                    0.005219149 </span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt;                                          V_GMV </span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt;                                    0.002660579</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>df_all_OutOfSampleVariance <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="at">outOfSampleVariance =</span> <span class="fu">unname</span>(all_OutOfSampleVariance),</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">method =</span> <span class="fu">names</span>(all_OutOfSampleVariance)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>)</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>df_all_OutOfSampleVariance <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>  <span class="co"># filter(method != &quot;GMV_MP&quot;) |&gt;</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(outOfSampleVariance)) <span class="sc">|&gt;</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">method =</span> <span class="fu">factor</span>(method, <span class="at">levels =</span> method)) <span class="sc">|&gt;</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">x =</span> method, <span class="at">y =</span> outOfSampleVariance)) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">x =</span>  <span class="fu">guide_axis</span>(<span class="at">angle =</span> <span class="dv">45</span>))</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
